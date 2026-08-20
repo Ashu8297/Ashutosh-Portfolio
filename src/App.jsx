@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Github,
@@ -19,6 +19,10 @@ import {
   ExternalLink,
   Users,
   BriefcaseBusiness,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 
 /* =========================================================
@@ -27,37 +31,142 @@ import {
 
 const LINKS = {
   github: 'https://github.com/Ashu8297',
-  linkedin: 'https://www.linkedin.com/in/ashutosh-pradhan-75bb613b2/',
+
+  linkedin:
+    'https://www.linkedin.com/in/ashutosh-pradhan-75bb613b2/',
+
   email: 'ashutoshpradhan1089@gmail.com',
 
-  // Fake News Detection Project
-  fakeNewsGithub: 'https://github.com/Ashu8297/Fake-News-Detector',
-  fakeNewsDemo: 'https://fake-news-detector-1-dyz0.onrender.com',
+  fakeNewsGithub:
+    'https://github.com/Ashu8297/Fake-News-Detector',
+
+  fakeNewsDemo:
+    'https://fake-news-detector-1-dyz0.onrender.com',
 }
+
+const RESUME_FILE = '/RESUME_ASHU.pdf'
 
 const PROFILE = {
   name: 'Ashutosh Pradhan',
   role: 'Frontend Developer',
-
   about:
-    'Ashutosh Pradhan is a Computer Science Engineering student and aspiring software developer with a strong interest in frontend development, machine learning and modern web technologies.',
-
+    'Ashutosh Pradhan is a Computer Science Engineering (CSE) B.Tech student from Ranpur Block, Nayagarh District, Odisha. He is currently in 4th year, 7th semester, with a current CGPA of 7.84 after completing 6 semesters.',
   focus:
-    'His current focus is strengthening frontend development skills while continuing toward full-stack web development.',
-
+    'His main interests are frontend development, backend development, full-stack development and data analytics. He is strengthening frontend skills while learning toward full-stack development.',
+  education: {
+    degree: 'B.Tech in Computer Science Engineering (CSE)',
+    year: '4th Year',
+    semester: '7th Semester',
+    completedSemesters: 6,
+    cgpa: '7.84',
+    location: 'Ranpur Block, Nayagarh District, Odisha',
+  },
+  dob: '13/03/2006',
   skills: {
-    frontend: ['HTML', 'CSS', 'JavaScript', 'React'],
-    backend: ['Python', 'Flask', 'FastAPI'],
-    database: ['MySQL', 'SQL', 'SQLite'],
+    frontend: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+    ],
+    backend: [
+      'Python',
+      'Node.js',
+      'Flask',
+      'FastAPI',
+    ],
+    database: [
+      'SQL',
+      'MySQL',
+      'SQLite',
+    ],
     dataML: [
+      'Python',
       'NumPy',
       'Pandas',
       'Matplotlib',
       'Scikit-learn',
-      'Machine Learning',
     ],
-    tools: ['Git', 'GitHub', 'VS Code'],
+    tools: [
+      'Git',
+      'GitHub',
+      'MS Office',
+      'MS Word',
+      'MS Excel',
+    ],
   },
+  interests: [
+    'Frontend Development',
+    'Backend Development',
+    'Full-Stack Development',
+    'Data Analytics',
+    'Machine Learning',
+  ],
+  experience: {
+    aiInternship: {
+      company: 'Nirman',
+      duration: '3 Months',
+      completed: 'August 2026',
+      project: 'Fake News Detection',
+      teamSize: 4,
+      technologies: [
+        'Python',
+        'Flask',
+        'Machine Learning',
+        'MySQL',
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+    },
+    codeAlphaInternship: {
+      company: 'CodeAlpha',
+      project: 'E-commerce Website',
+      description:
+        'Built a normal e-commerce website as an assigned internship project with product display, add-to-cart, buy, login and logout functionality.',
+      technologies: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+    },
+  },
+  projects: [
+    {
+      title: 'Fake News Detection',
+      description:
+        'A fake news detection project developed during a 3-month college AI internship.',
+      technologies: [
+        'Python',
+        'Flask',
+        'Machine Learning',
+        'MySQL',
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+    },
+    {
+      title: 'Digital Clock',
+      description:
+        'A digital clock project built during 2nd year.',
+      technologies: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+    },
+    {
+      title: 'E-commerce Website',
+      description:
+        'An assigned CodeAlpha internship project with product display, add-to-cart, buy, login and logout functionality.',
+      technologies: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+    },
+  ],
 }
 
 const NAV_ITEMS = [
@@ -77,7 +186,10 @@ const NAV_ITEMS = [
 export default function App() {
   return (
     <>
-      <div className="circuit-bg" aria-hidden="true"></div>
+      <div
+        className="circuit-bg"
+        aria-hidden="true"
+      />
 
       <Navbar />
 
@@ -121,7 +233,9 @@ function Navbar() {
   }, [])
 
   const getHref = (item) => {
-    return `#${item.toLowerCase().replaceAll(' ', '-')}`
+    return `#${item
+      .toLowerCase()
+      .replaceAll(' ', '-')}`
   }
 
   return (
@@ -183,13 +297,18 @@ function Navbar() {
 
           <motion.div
             className="mobile-menu"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
+            initial={{
+              x: '100%',
+            }}
+            animate={{
+              x: 0,
+            }}
             transition={{
               type: 'tween',
               duration: 0.25,
             }}
           >
+
             <div
               style={{
                 display: 'flex',
@@ -219,11 +338,14 @@ function Navbar() {
             <a
               href="#contact"
               className="btn btn-yellow"
-              style={{ marginTop: 16 }}
+              style={{
+                marginTop: 16,
+              }}
               onClick={() => setMenuOpen(false)}
             >
               Hire Me
             </a>
+
           </motion.div>
         </>
       )}
@@ -236,10 +358,120 @@ function Navbar() {
 ========================================================= */
 
 function Hero() {
+  const [soundOn, setSoundOn] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(true)
+
+  /* =======================================================
+     VIDEO REF
+  ======================================================= */
+
+  const videoRef = useRef(null)
+
+  /* =======================================================
+     SOUND TOGGLE
+  ======================================================= */
+
+  const toggleSound = async () => {
+    const video = videoRef.current
+
+    if (!video) return
+
+    try {
+      if (video.muted) {
+        video.muted = false
+        video.volume = 1
+
+        setSoundOn(true)
+
+        if (video.paused) {
+          await video.play()
+          setIsPlaying(true)
+        }
+      } else {
+        video.muted = true
+
+        setSoundOn(false)
+      }
+    } catch (error) {
+      console.log('Sound toggle error:', error)
+    }
+  }
+
+  /* =======================================================
+     PLAY / PAUSE
+  ======================================================= */
+
+  const togglePlay = async () => {
+    const video = videoRef.current
+
+    if (!video) return
+
+    try {
+      if (video.paused) {
+        await video.play()
+
+        setIsPlaying(true)
+      } else {
+        video.pause()
+
+        setIsPlaying(false)
+      }
+    } catch (error) {
+      console.log('Video play error:', error)
+    }
+  }
+
+  /* =======================================================
+     UPDATE PLAY STATE
+  ======================================================= */
+
+  useEffect(() => {
+    const video = videoRef.current
+
+    if (!video) return
+
+    const handlePlay = () => {
+      setIsPlaying(true)
+    }
+
+    const handlePause = () => {
+      setIsPlaying(false)
+    }
+
+    video.addEventListener(
+      'play',
+      handlePlay
+    )
+
+    video.addEventListener(
+      'pause',
+      handlePause
+    )
+
+    return () => {
+      video.removeEventListener(
+        'play',
+        handlePlay
+      )
+
+      video.removeEventListener(
+        'pause',
+        handlePause
+      )
+    }
+  }, [])
+
   return (
-    <header className="hero" id="home">
+    <header
+      className="hero"
+      id="home"
+    >
 
       <div className="wrap hero-grid">
+
+        {/* =================================================
+            LEFT SIDE
+        ================================================= */}
 
         <motion.div
           initial={{
@@ -266,6 +498,7 @@ function Hero() {
           </h1>
 
           <p className="lead">
+
             <span
               className="accent"
               style={{
@@ -275,9 +508,13 @@ function Hero() {
             >
               Frontend Developer
             </span>{' '}
-            building modern, responsive and user-focused web
-            experiences — currently expanding into full-stack
-            development and machine learning.
+
+            building modern, responsive
+            and user-focused web experiences
+            — currently expanding into
+            full-stack development and
+            machine learning.
+
           </p>
 
           <div className="hero-actions">
@@ -287,7 +524,9 @@ function Hero() {
               className="btn btn-yellow"
             >
               View My Projects
+
               <ArrowRight size={16} />
+
             </a>
 
             <a
@@ -295,6 +534,15 @@ function Hero() {
               className="btn btn-outline"
             >
               Contact Me
+            </a>
+
+            <a
+              href={RESUME_FILE}
+              download
+              className="btn btn-outline"
+              title="Download Ashutosh Pradhan Resume"
+            >
+              Download Resume
             </a>
 
           </div>
@@ -333,6 +581,10 @@ function Hero() {
 
         </motion.div>
 
+        {/* =================================================
+            RIGHT SIDE
+        ================================================= */}
+
         <motion.div
           className="avatar-stage"
           initial={{
@@ -355,6 +607,10 @@ function Hero() {
             aria-hidden="true"
           ></div>
 
+          {/* =================================================
+              CIRCULAR VIDEO CARD
+          ================================================= */}
+
           <motion.div
             className="avatar-card"
             animate={{
@@ -365,28 +621,232 @@ function Hero() {
               repeat: Infinity,
               ease: 'easeInOut',
             }}
+            style={{
+              width: 'min(430px, 78vw)',
+              height: 'min(430px, 78vw)',
+              maxWidth: 430,
+              maxHeight: 430,
+              minWidth: 260,
+              minHeight: 260,
+              borderRadius: '50%',
+              overflow: 'hidden',
+              position: 'relative',
+              border:
+                '2px solid rgba(255, 193, 7, 0.45)',
+              boxShadow:
+                '0 0 0 1px rgba(255,193,7,0.08), 0 0 60px rgba(255,193,7,0.10)',
+              background: '#07111f',
+            }}
           >
 
+            {/* =================================================
+                PROFILE VIDEO
+
+                FILE:
+                public/ashutosh_intro.mp4
+            ================================================= */}
+
             <video
-              className="avatar-image"
-              src="/ashutosh_intro.mp4"
+              ref={videoRef}
               autoPlay
               muted
               loop
               playsInline
-              controls
               preload="auto"
               poster="/ashutosh.jpeg"
               aria-label="Ashutosh Pradhan introduction video"
+              className="avatar-image"
+
+              onLoadedData={() => {
+                const video = videoRef.current
+
+                if (video) {
+                  video.muted = true
+
+                  video
+                    .play()
+                    .then(() => {
+                      setIsPlaying(true)
+                    })
+                    .catch(() => {
+                      setIsPlaying(false)
+                    })
+                }
+              }}
+
+              style={{
+                width: '100%',
+                height: '100%',
+                display: 'block',
+                objectFit: 'cover',
+                objectPosition: 'center 18%',
+                borderRadius: '50%',
+              }}
+            >
+
+              {/* =================================================
+                  IMPORTANT:
+                  VIDEO FILE NAME = ashutosh_intro.mp4
+              ================================================= */}
+
+              <source
+                src="/ashutosh_intro.mp4"
+                type="video/mp4"
+              />
+
+              Your browser does not support
+              the video tag.
+
+            </video>
+
+            {/* =================================================
+                DARK OVERLAY
+            ================================================= */}
+
+            <div
+              className="avatar-overlay"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                borderRadius: '50%',
+                pointerEvents: 'none',
+                background:
+                  'linear-gradient(to bottom, rgba(0,0,0,0.04), rgba(0,0,0,0.12))',
+              }}
             />
 
-            <div className="avatar-overlay"></div>
+            {/* =================================================
+                VIDEO FILE CAPTION
+            ================================================= */}
 
-            <span className="avatar-caption">
+            <span
+              className="avatar-caption"
+              style={{
+                position: 'absolute',
+                left: '50%',
+                bottom: 18,
+                transform: 'translateX(-50%)',
+                zIndex: 5,
+                whiteSpace: 'nowrap',
+              }}
+            >
               // ashutosh_intro.mp4
             </span>
 
+            {/* =================================================
+                VIDEO CONTROLS
+            ================================================= */}
+
+            <div
+              style={{
+                position: 'absolute',
+                left: '50%',
+                bottom: 55,
+                transform: 'translateX(-50%)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                zIndex: 10,
+              }}
+            >
+
+              {/* =================================================
+                  PLAY / PAUSE BUTTON
+              ================================================= */}
+
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={
+                  isPlaying
+                    ? 'Pause video'
+                    : 'Play video'
+                }
+                title={
+                  isPlaying
+                    ? 'Pause video'
+                    : 'Play video'
+                }
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: '50%',
+                  border:
+                    '1px solid rgba(255,193,7,0.55)',
+                  background:
+                    'rgba(5,12,24,0.88)',
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter:
+                    'blur(10px)',
+                  transition:
+                    'all 0.2s ease',
+                }}
+              >
+                {isPlaying ? (
+                  <Pause size={17} />
+                ) : (
+                  <Play size={17} />
+                )}
+              </button>
+
+              {/* =================================================
+                  SOUND ON / OFF BUTTON
+              ================================================= */}
+
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={
+                  soundOn
+                    ? 'Turn sound off'
+                    : 'Turn sound on'
+                }
+                title={
+                  soundOn
+                    ? 'Turn sound off'
+                    : 'Turn sound on'
+                }
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: '50%',
+                  border:
+                    '1px solid rgba(255,193,7,0.55)',
+                  background:
+                    'rgba(5,12,24,0.88)',
+                  color: 'var(--yellow)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter:
+                    'blur(10px)',
+                  transition:
+                    'all 0.2s ease',
+                }}
+              >
+
+                {soundOn ? (
+                  <Volume2 size={18} />
+                ) : (
+                  <VolumeX size={18} />
+                )}
+
+              </button>
+
+            </div>
+
           </motion.div>
+
+          {/* =================================================
+              FLOATING SKILL CHIPS
+          ================================================= */}
 
           <FloatChip
             label="React"
@@ -435,7 +895,11 @@ function Hero() {
    FLOAT CHIP
 ========================================================= */
 
-function FloatChip({ label, style, delay }) {
+function FloatChip({
+  label,
+  style,
+  delay,
+}) {
   return (
     <motion.div
       className="float-chip"
@@ -450,6 +914,7 @@ function FloatChip({ label, style, delay }) {
         delay,
       }}
     >
+
       <span
         className="mono"
         style={{
@@ -458,7 +923,9 @@ function FloatChip({ label, style, delay }) {
       >
         {'</>'}
       </span>{' '}
+
       {label}
+
     </motion.div>
   )
 }
@@ -489,7 +956,9 @@ function SectionHead({
 
       </div>
 
-      <h2>{title}</h2>
+      <h2>
+        {title}
+      </h2>
 
       {subtitle && (
         <p className="subtitle">
@@ -562,29 +1031,35 @@ function About() {
           <motion.div {...reveal(0.1)}>
 
             <p className="about-text">
-              I am a Computer Science Engineering student
-              and aspiring software developer with a strong
-              interest in frontend development, machine
-              learning and modern web technologies.
+              I am a Computer Science
+              Engineering student and aspiring
+              software developer with a strong
+              interest in frontend development,
+              machine learning and modern web
+              technologies.
             </p>
 
             <p className="about-text">
-              I enjoy creating responsive, interactive and
-              practical web applications. My current focus
-              is strengthening my frontend development skills
-              while continuing to build toward full-stack
-              web development.
+              I enjoy creating responsive,
+              interactive and practical web
+              applications. My current focus
+              is strengthening my frontend
+              development skills while
+              continuing to build toward
+              full-stack web development.
             </p>
 
             <div className="about-tags">
 
               {tags.map((tag) => (
+
                 <span
                   className="about-tag"
                   key={tag}
                 >
                   {tag}
                 </span>
+
               ))}
 
             </div>
@@ -594,6 +1069,7 @@ function About() {
         </div>
 
       </div>
+
     </section>
   )
 }
@@ -644,27 +1120,36 @@ function Focus() {
 
           {items.map(
             ([num, title, desc], index) => (
+
               <motion.div
                 className="focus-card"
                 key={num}
-                {...reveal(0.08 * index)}
+                {...reveal(
+                  0.08 * index
+                )}
               >
 
                 <span className="focus-num">
                   {num}
                 </span>
 
-                <h3>{title}</h3>
+                <h3>
+                  {title}
+                </h3>
 
-                <p>{desc}</p>
+                <p>
+                  {desc}
+                </p>
 
               </motion.div>
+
             )
           )}
 
         </div>
 
       </div>
+
     </section>
   )
 }
@@ -678,31 +1163,36 @@ function Skills() {
     {
       label: 'Frontend',
       icon: Code2,
-      items: PROFILE.skills.frontend,
+      items:
+        PROFILE.skills.frontend,
     },
 
     {
       label: 'Backend / Full-Stack',
       icon: Server,
-      items: PROFILE.skills.backend,
+      items:
+        PROFILE.skills.backend,
     },
 
     {
       label: 'Database',
       icon: Database,
-      items: PROFILE.skills.database,
+      items:
+        PROFILE.skills.database,
     },
 
     {
       label: 'Data / ML',
       icon: BarChart3,
-      items: PROFILE.skills.dataML,
+      items:
+        PROFILE.skills.dataML,
     },
 
     {
       label: 'Tools',
       icon: Wrench,
-      items: PROFILE.skills.tools,
+      items:
+        PROFILE.skills.tools,
     },
   ]
 
@@ -721,47 +1211,57 @@ function Skills() {
 
         </motion.div>
 
-        {categories.map((category, index) => {
+        {categories.map(
+          (category, index) => {
 
-          const Icon = category.icon
+            const Icon =
+              category.icon
 
-          return (
-            <motion.div
-              className="skills-category"
-              key={category.label}
-              {...reveal(0.06 * index)}
-            >
+            return (
 
-              <div className="skills-cat-label">
-                {category.label}
-              </div>
+              <motion.div
+                className="skills-category"
+                key={category.label}
+                {...reveal(
+                  0.06 * index
+                )}
+              >
 
-              <div className="skill-chips">
+                <div className="skills-cat-label">
+                  {category.label}
+                </div>
 
-                {category.items.map((item) => (
+                <div className="skill-chips">
 
-                  <div
-                    className="skill-chip"
-                    key={item}
-                  >
+                  {category.items.map(
+                    (item) => (
 
-                    <span className="icon-box">
-                      <Icon size={15} />
-                    </span>
+                      <div
+                        className="skill-chip"
+                        key={item}
+                      >
 
-                    {item}
+                        <span className="icon-box">
+                          <Icon size={15} />
+                        </span>
 
-                  </div>
+                        {item}
 
-                ))}
+                      </div>
 
-              </div>
+                    )
+                  )}
 
-            </motion.div>
-          )
-        })}
+                </div>
+
+              </motion.div>
+
+            )
+          }
+        )}
 
       </div>
+
     </section>
   )
 }
@@ -782,6 +1282,8 @@ function ProjectBranding() {
       }}
     >
 
+      {/* CODER LOGO */}
+
       <div
         style={{
           width: 72,
@@ -796,6 +1298,7 @@ function ProjectBranding() {
           padding: 5,
         }}
       >
+
         <img
           src="/Coder_logo.jpeg"
           alt="The Coder Team logo"
@@ -805,7 +1308,10 @@ function ProjectBranding() {
             objectFit: 'contain',
           }}
         />
+
       </div>
+
+      {/* NIRMAN LOGO */}
 
       <div
         style={{
@@ -821,6 +1327,7 @@ function ProjectBranding() {
           padding: 5,
         }}
       >
+
         <img
           src="/Nirman_logo.jpeg"
           alt="Nirman logo"
@@ -830,6 +1337,7 @@ function ProjectBranding() {
             objectFit: 'contain',
           }}
         />
+
       </div>
 
       <div>
@@ -873,7 +1381,8 @@ function Projects() {
     {
       number: '01',
 
-      title: 'Fake News Detection System',
+      title:
+        'Fake News Detection System',
 
       description:
         'A machine learning web application developed during a 3-month college AI internship at Nirman. The project was developed by a 4-member team and is designed to classify news as Fake or Real.',
@@ -891,15 +1400,18 @@ function Projects() {
 
       internship: true,
 
-      github: LINKS.fakeNewsGithub,
+      github:
+        LINKS.fakeNewsGithub,
 
-      link: LINKS.fakeNewsDemo,
+      link:
+        LINKS.fakeNewsDemo,
     },
 
     {
       number: '02',
 
-      title: 'Personal Portfolio',
+      title:
+        'Personal Portfolio',
 
       description:
         'A modern responsive developer portfolio built with React, animations, interactive UI and a personal AI assistant.',
@@ -917,7 +1429,8 @@ function Projects() {
     {
       number: '03',
 
-      title: 'Web Applications',
+      title:
+        'Web Applications',
 
       description:
         'Responsive web interfaces focused on usability, clean structure, practical functionality and modern frontend development.',
@@ -950,155 +1463,131 @@ function Projects() {
 
         <div className="focus-grid">
 
-          {projects.map((project, index) => (
+          {projects.map(
+            (project, index) => (
 
-            <motion.div
-              className="focus-card"
-              key={project.number}
-              {...reveal(index * 0.08)}
-            >
+              <motion.div
+                className="focus-card"
+                key={project.number}
+                {...reveal(
+                  index * 0.08
+                )}
+              >
 
-              <span className="focus-num">
-                {project.number}
-              </span>
+                <span className="focus-num">
+                  {project.number}
+                </span>
 
-              {project.internship && (
-                <ProjectBranding />
-              )}
+                {project.internship && (
+                  <ProjectBranding />
+                )}
 
-              <h3>
-                {project.title}
-              </h3>
+                <h3>
+                  {project.title}
+                </h3>
 
-              {project.internship && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 7,
-                    marginTop: 10,
-                    marginBottom: 12,
-                    flexWrap: 'wrap',
-                  }}
-                >
+                {project.internship && (
 
                   <div
                     style={{
-                      display: 'inline-flex',
+                      display: 'flex',
                       alignItems: 'center',
-                      gap: 6,
-                      fontSize: 12,
-                      color: 'var(--yellow)',
+                      gap: 7,
+                      marginBottom: 12,
+                      color:
+                        'var(--yellow)',
+                      fontSize: 13,
                       fontWeight: 600,
                     }}
                   >
-                    <BriefcaseBusiness size={14} />
-                    College AI Internship
+
+                    <Users size={15} />
+
+                    4 Member Team
+
                   </div>
 
-                  <span
-                    style={{
-                      color: 'var(--ink-faint)',
-                    }}
-                  >
-                    ·
-                  </span>
+                )}
 
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      fontSize: 12,
-                      color: 'var(--ink-soft)',
-                    }}
-                  >
-                    <Users size={14} />
-                    4-Member Team
-                  </div>
+                <p>
+                  {project.description}
+                </p>
 
-                </div>
-              )}
-
-              <p>
-                {project.description}
-              </p>
-
-              <div className="about-tags">
-
-                {project.tech.map((technology) => (
-
-                  <span
-                    className="about-tag"
-                    key={technology}
-                  >
-                    {technology}
-                  </span>
-
-                ))}
-
-              </div>
-
-              {project.internship && (
                 <div
                   style={{
                     display: 'flex',
-                    gap: 10,
                     flexWrap: 'wrap',
+                    gap: 7,
                     marginTop: 18,
                   }}
                 >
 
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-yellow"
-                    style={{
-                      display: 'inline-flex',
-                    }}
-                  >
-                    Live Demo
-                    <ExternalLink size={15} />
-                  </a>
+                  {project.tech.map(
+                    (tech) => (
 
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline"
-                    style={{
-                      display: 'inline-flex',
-                    }}
-                  >
-                    GitHub
-                    <Github size={15} />
-                  </a>
+                      <span
+                        key={tech}
+                        className="about-tag"
+                        style={{
+                          fontSize: 12,
+                        }}
+                      >
+                        {tech}
+                      </span>
+
+                    )
+                  )}
 
                 </div>
-              )}
 
-              {project.title === 'Personal Portfolio' && (
-                <a
-                  href="#home"
-                  className="btn btn-outline"
+                <div
                   style={{
-                    marginTop: 18,
-                    display: 'inline-flex',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 10,
+                    marginTop: 22,
                   }}
                 >
-                  View Portfolio
-                  <ArrowRight size={15} />
-                </a>
-              )}
 
-            </motion.div>
+                  {project.github && (
 
-          ))}
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm"
+                    >
+                      <Github size={15} />
+                      GitHub
+                    </a>
+
+                  )}
+
+                  {project.link && (
+
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-yellow btn-sm"
+                    >
+                      Live Demo
+                      <ExternalLink size={15} />
+                    </a>
+
+                  )}
+
+                </div>
+
+              </motion.div>
+
+            )
+          )}
 
         </div>
 
       </div>
+
     </section>
   )
 }
@@ -1116,211 +1605,183 @@ function Experience() {
         <motion.div {...reveal()}>
 
           <SectionHead
-            filename="experience.json"
+            filename="experience.jsx"
             title="Experience"
-            subtitle="Internship experience and practical development journey."
+            subtitle="My learning and practical development experience."
           />
 
         </motion.div>
 
-        <motion.div
-          className="focus-card"
-          {...reveal(0.1)}
-        >
+        <div className="focus-grid">
 
-          <span className="focus-num">
-            01
-          </span>
-
-          {/* Internship Logos */}
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-              marginBottom: 20,
-              flexWrap: 'wrap',
-            }}
+          <motion.div
+            className="focus-card"
+            {...reveal(0.1)}
           >
+
+            <span className="focus-num">
+              01
+            </span>
 
             <div
               style={{
-                width: 95,
-                height: 75,
-                borderRadius: 14,
-                background: '#fff',
-                border: '1px solid var(--border)',
-                padding: 7,
-                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                marginBottom: 12,
               }}
             >
-              <img
-                src="/Coder_logo.jpeg"
-                alt="The Coder Team"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain',
-                }}
+
+              <BriefcaseBusiness
+                size={20}
               />
+
+              <h3
+                style={{
+                  margin: 0,
+                }}
+              >
+                AI / Machine Learning Internship
+              </h3>
+
             </div>
+
+            <p
+              style={{
+                color:
+                  'var(--yellow)',
+                fontWeight: 600,
+                marginBottom: 12,
+              }}
+            >
+              Nirman · 3 Months
+            </p>
+
+            <p>
+              Worked as part of a 4-member
+              team on a Fake News Detection
+              System using Python, Flask,
+              machine learning, MySQL and
+              frontend technologies.
+            </p>
 
             <div
               style={{
-                width: 95,
-                height: 75,
-                borderRadius: 14,
-                background: '#000',
-                border: '1px solid var(--border)',
-                padding: 7,
-                overflow: 'hidden',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 7,
+                marginTop: 18,
               }}
             >
-              <img
-                src="/Nirman_logo.jpeg"
-                alt="Nirman"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain',
-                }}
-              />
+
+              {[
+                'Python',
+                'Flask',
+                'Machine Learning',
+                'MySQL',
+                'HTML',
+                'CSS',
+                'JavaScript',
+              ].map((item) => (
+
+                <span
+                  className="about-tag"
+                  key={item}
+                >
+                  {item}
+                </span>
+
+              ))}
+
             </div>
 
-          </div>
+          </motion.div>
 
-          <h3>
-            AI Internship — Nirman
-          </h3>
-
-          <p
-            style={{
-              color: 'var(--yellow)',
-              fontWeight: 600,
-              marginBottom: 12,
-            }}
-          >
-            3-Month College Internship · Completed August 2026
-          </p>
-
-          <p>
-            Completed a 3-month AI internship as part of my
-            college internship program at Nirman. During the
-            internship, I worked with a 4-member team on
-            developing a machine learning based web application
-            for fake news detection.
-          </p>
-
-          <p>
-            Our project, Fake News Detection System, was built
-            using Python, Flask, Machine Learning, MySQL,
-            HTML, CSS and JavaScript. GitHub was used for
-            project version control and collaboration.
-          </p>
-
-          <p>
-            My contribution involved working on the prediction
-            interface, database integration, testing,
-            documentation, GitHub management and coordination
-            with the team during the project development
-            process.
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 7,
-              marginBottom: 14,
-              color: 'var(--ink-soft)',
-              fontSize: 13,
-            }}
-          >
-            <Users size={15} />
-            <span>
-              Project developed by a 4-member team
-            </span>
-          </div>
-
-          <div className="about-tags">
-
-            <span className="about-tag">
-              Python
-            </span>
-
-            <span className="about-tag">
-              Flask
-            </span>
-
-            <span className="about-tag">
-              Machine Learning
-            </span>
-
-            <span className="about-tag">
-              MySQL
-            </span>
-
-            <span className="about-tag">
-              HTML
-            </span>
-
-            <span className="about-tag">
-              CSS
-            </span>
-
-            <span className="about-tag">
-              JavaScript
-            </span>
-
-            <span className="about-tag">
-              GitHub
-            </span>
-
-          </div>
-
-          {/* Project Links */}
-
-          <div
-            style={{
-              display: 'flex',
-              gap: 10,
-              flexWrap: 'wrap',
-              marginTop: 20,
-            }}
+          <motion.div
+            className="focus-card"
+            {...reveal(0.18)}
           >
 
-            <a
-              href={LINKS.fakeNewsDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-yellow"
+            <span className="focus-num">
+              02
+            </span>
+
+            <div
               style={{
-                display: 'inline-flex',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                marginBottom: 12,
               }}
             >
-              View Live Project
-              <ExternalLink size={15} />
-            </a>
 
-            <a
-              href={LINKS.fakeNewsGithub}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
+              <Code2 size={20} />
+
+              <h3
+                style={{
+                  margin: 0,
+                }}
+              >
+                Frontend Development
+              </h3>
+
+            </div>
+
+            <p
               style={{
-                display: 'inline-flex',
+                color:
+                  'var(--yellow)',
+                fontWeight: 600,
+                marginBottom: 12,
               }}
             >
-              View GitHub
-              <Github size={15} />
-            </a>
+              Current Focus
+            </p>
 
-          </div>
+            <p>
+              Currently strengthening
+              frontend development skills
+              with HTML, CSS, JavaScript,
+              React and modern UI development
+              while continuing toward
+              full-stack development.
+            </p>
 
-        </motion.div>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 7,
+                marginTop: 18,
+              }}
+            >
+
+              {[
+                'HTML',
+                'CSS',
+                'JavaScript',
+                'React',
+                'Git',
+                'GitHub',
+              ].map((item) => (
+
+                <span
+                  className="about-tag"
+                  key={item}
+                >
+                  {item}
+                </span>
+
+              ))}
+
+            </div>
+
+          </motion.div>
+
+        </div>
 
       </div>
+
     </section>
   )
 }
@@ -1330,652 +1791,829 @@ function Experience() {
 ========================================================= */
 
 function AskAI() {
-
   const [question, setQuestion] = useState('')
-
-  const [loading, setLoading] = useState(false)
-
   const [messages, setMessages] = useState([
     {
-      role: 'assistant',
+      type: 'assistant',
       text:
-        "Hi! I'm Ashutosh's AI assistant. Ask me about Ashutosh, his skills, internship, projects, learning journey, portfolio, or contact information.",
+        "Hi! I'm Ashutosh's AI assistant. You can chat with me normally or ask me about one specific thing about Ashutosh.",
     },
   ])
+  const [loading, setLoading] = useState(false)
+  const [unknownCount, setUnknownCount] = useState(0)
 
-  function getPersonalAnswer(input) {
+  const suggestions = [
+    'What is Ashutosh\'s experience?',
+    'Which college does Ashutosh study at?',
+    'What is Ashutosh studying?',
+    'What is Ashutosh\'s current CGPA?',
+    'What projects has Ashutosh built?',
+    'What are Ashutosh\'s skills?',
+  ]
 
-    const text = input
-      .toLowerCase()
-      .trim()
+  const getAge = () => {
+    const birthDate = new Date(2006, 2, 13)
+    const today = new Date()
 
-    if (
-      text.includes('who is ashutosh') ||
-      text.includes('who is ashutosh pradhan') ||
-      text.includes('about ashutosh') ||
-      text.includes('tell me about ashutosh') ||
-      text.includes('tell me about him')
-    ) {
+    let age = today.getFullYear() - birthDate.getFullYear()
 
-      return `${PROFILE.name} is a ${PROFILE.role}. ${PROFILE.about} ${PROFILE.focus}`
+    const birthdayNotReached =
+      today.getMonth() < birthDate.getMonth() ||
+      (today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate())
 
+    if (birthdayNotReached) age -= 1
+
+    return age
+  }
+
+  const getResponse = (q) => {
+    const clean = q.trim().toLowerCase()
+
+    // Normal conversation
+    if (/^(hi|hii|hiii|hello|hey|hey there|good morning|good afternoon|good evening|good night)[!. ]*$/.test(clean)) {
+      return "Hi! I'm Ashutosh's AI assistant. How can I help you?"
     }
 
     if (
-      text.includes('internship') ||
-      text.includes('intern') ||
-      text.includes('nirman')
+      clean.includes('i am ashutosh') ||
+      clean.includes("i'm ashutosh") ||
+      clean.includes('my name is ashutosh') ||
+      clean.includes('this is ashutosh')
     ) {
-
-      return `Ashutosh completed a 3-month college AI internship at Nirman in August 2026. During the internship, he worked with a 4-member team on a Fake News Detection System using Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub.`
-
+      return 'Hi Ashutosh! Nice to meet you. I’m your AI assistant for the portfolio. What would you like to know?'
     }
 
     if (
-      text.includes('fake news') ||
-      text.includes('fake news detection') ||
-      text.includes('machine learning project')
+      clean === 'thank you' ||
+      clean === 'thanks' ||
+      clean.includes('thank you') ||
+      clean.includes('thanks a lot')
     ) {
-
-      return `Ashutosh worked with a 4-member team on a Fake News Detection System during his AI internship at Nirman. The project uses Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub to build a web application for classifying news as Fake or Real.
-
-Live Demo: ${LINKS.fakeNewsDemo}
-
-GitHub Repository: ${LINKS.fakeNewsGithub}`
-
+      return "You're welcome!"
     }
 
     if (
-      text.includes('skill') ||
-      text.includes('skills') ||
-      text.includes('technology') ||
-      text.includes('tech stack') ||
-      text.includes('what can he do')
+      clean === 'ok' ||
+      clean === 'okay' ||
+      clean === 'alright' ||
+      clean === 'got it'
     ) {
-
-      return `Ashutosh's current skills include:
-
-Frontend: ${PROFILE.skills.frontend.join(', ')}.
-
-Backend / Full-Stack: ${PROFILE.skills.backend.join(', ')}.
-
-Database: ${PROFILE.skills.database.join(', ')}.
-
-Data / ML: ${PROFILE.skills.dataML.join(', ')}.
-
-Tools: ${PROFILE.skills.tools.join(', ')}.`
-
+      return 'Okay! Feel free to ask me anything about Ashutosh that is covered in this portfolio.'
     }
 
     if (
-      text.includes('learn') ||
-      text.includes('learning') ||
-      text.includes('currently doing') ||
-      text.includes('focus')
+      clean.includes('how are you') ||
+      clean.includes('how r u') ||
+      clean.includes('how are u')
     ) {
-
-      return PROFILE.focus
-
+      return "I'm doing great, thank you! I'm ready to answer questions about Ashutosh."
     }
 
     if (
-      text.includes('email') ||
-      text.includes('contact') ||
-      text.includes('how can i contact') ||
-      text.includes('hire') ||
-      text.includes('phone') ||
-      text.includes('number')
+      clean.includes('what can you do') ||
+      clean.includes('what do you do') ||
+      clean.includes('help me')
     ) {
-
-      return `You can contact Ashutosh by email at ${LINKS.email}. You can also connect with him through LinkedIn or GitHub.`
-
+      return 'I can answer specific questions about Ashutosh’s age, DOB, B.Tech/CSE education, semester, CGPA, location, skills, projects, internships, interests and contact email. I can also chat with you normally.'
     }
 
-    if (text.includes('github')) {
-
-      return `Ashutosh's GitHub profile is: ${LINKS.github}`
-
+    // Contact: only share the Gmail address.
+    if (
+      clean.includes('email') ||
+      clean.includes('gmail') ||
+      clean.includes('contact') ||
+      clean.includes('contact details') ||
+      clean.includes('how can i contact')
+    ) {
+      return `You can contact Ashutosh at ${LINKS.email}.`
     }
 
-    if (text.includes('linkedin')) {
-
-      return `Ashutosh's LinkedIn profile is: ${LINKS.linkedin}`
-
+    // Personal details
+    if (
+      clean.includes('age') ||
+      clean.includes('how old') ||
+      clean.includes('old is ashutosh')
+    ) {
+      return `Ashutosh Pradhan is ${getAge()} years old. His date of birth is 13/03/2006.`
     }
 
     if (
-      text.includes('website') ||
-      text.includes('portfolio') ||
-      text.includes('this site')
+      clean.includes('dob') ||
+      clean.includes('date of birth') ||
+      clean.includes('birth date') ||
+      clean.includes('born')
     ) {
-
-      return `This is Ashutosh Pradhan's personal developer portfolio. It showcases his frontend development skills, internship experience, projects, technologies, learning journey and contact information.`
-
-    }
-
-    if (text.includes('react')) {
-
-      return `React is one of Ashutosh's frontend technologies. He is using React to improve his component-based frontend development skills.`
-
-    }
-
-    if (text.includes('javascript')) {
-
-      return `JavaScript is one of Ashutosh's core frontend technologies. He is working on strengthening JavaScript fundamentals and modern React development.`
-
+      return 'Ashutosh Pradhan was born on 13/03/2006.'
     }
 
     if (
-      text.includes('team') ||
-      text.includes('team members') ||
-      text.includes('how many people')
+      clean.includes('education') ||
+      clean.includes('btech') ||
+      clean.includes('b.tech') ||
+      clean.includes('degree') ||
+      clean.includes('study') ||
+      clean.includes('studying') ||
+      clean.includes('course') ||
+      clean.includes('semester') ||
+      clean.includes('year of study')
     ) {
+      return 'Ashutosh is pursuing B.Tech in Computer Science Engineering (CSE). He is currently in 4th year, 7th semester, and he has completed 6 semesters with a current CGPA of 7.84.'
+    }
 
-      return `The Fake News Detection System was developed by Ashutosh and a team of 4 members during the college AI internship.`
+    if (
+      clean.includes('college') ||
+      clean.includes('university') ||
+      clean.includes('which college')
+    ) {
+      return 'Ashutosh is pursuing B.Tech in Computer Science Engineering (CSE). His college name has not been provided in the portfolio data yet.'
+    }
 
+    if (
+      clean.includes('cgpa') ||
+      clean.includes('gpa') ||
+      clean.includes('marks') ||
+      clean.includes('grade')
+    ) {
+      return 'Ashutosh’s current CGPA is 7.84 after completing 6 semesters.'
+    }
+
+    if (
+      clean.includes('where is ashutosh') ||
+      clean.includes('where from') ||
+      clean.includes('location') ||
+      clean.includes('from where') ||
+      clean.includes('native place') ||
+      clean.includes('hometown') ||
+      clean.includes('nayagarh') ||
+      clean.includes('ranpur')
+    ) {
+      return 'Ashutosh is from Ranpur Block, Nayagarh District, Odisha.'
+    }
+
+    // Experience / internships
+    if (
+      clean.includes('experience') ||
+      clean.includes('work experience') ||
+      clean.includes('professional experience')
+    ) {
+      return 'Ashutosh recently completed a 3-month AI internship at college with Nirman, which ended in August 2026. He worked in a 4-member team on a Fake News Detection project. He also completed a CodeAlpha internship assignment where he built an e-commerce website.'
+    }
+
+    if (
+      clean.includes('internship') ||
+      clean.includes('intern') ||
+      clean.includes('interned')
+    ) {
+      return 'Ashutosh completed a 3-month AI internship at college with Nirman, which ended in August 2026. During it, he worked in a 4-member team on a Fake News Detection project. He also had a CodeAlpha internship assignment for an e-commerce website.'
+    }
+
+    if (
+      clean.includes('fake news') ||
+      clean.includes('fake-news')
+    ) {
+      return 'Ashutosh built a Fake News Detection project during his 3-month college AI internship. It was developed by a 4-member team using Python, Flask, Machine Learning, MySQL, HTML, CSS and JavaScript.'
+    }
+
+    if (
+      clean.includes('digital clock') ||
+      clean.includes('clock project')
+    ) {
+      return 'Ashutosh built a Digital Clock project during his 2nd year using HTML, CSS and JavaScript.'
+    }
+
+    if (
+      clean.includes('ecommerce') ||
+      clean.includes('e-commerce') ||
+      clean.includes('shopping website') ||
+      clean.includes('add to cart') ||
+      clean.includes('cart') ||
+      clean.includes('codealpha')
+    ) {
+      return 'Ashutosh built a normal e-commerce website as a CodeAlpha internship assignment. It included product display, add-to-cart, buy, login and logout functionality.'
+    }
+
+    if (
+      clean === 'project' ||
+      clean === 'projects' ||
+      clean.includes('what projects') ||
+      clean.includes('projects has ashutosh') ||
+      clean.includes('project has ashutosh')
+    ) {
+      return 'Ashutosh has worked on a Fake News Detection project during his AI internship, a Digital Clock project in his 2nd year, and an e-commerce website as a CodeAlpha internship assignment.'
+    }
+
+    // Skills / interests
+    if (
+      clean.includes('frontend') ||
+      clean.includes('front end')
+    ) {
+      return 'Ashutosh is interested in frontend development and works with HTML, CSS, JavaScript and React.'
+    }
+
+    if (
+      clean.includes('backend') ||
+      clean.includes('back end')
+    ) {
+      return 'Ashutosh is learning backend development. He knows Python and is learning Node.js, along with SQL and database concepts.'
+    }
+
+    if (
+      clean.includes('full stack') ||
+      clean.includes('fullstack')
+    ) {
+      return 'Ashutosh is interested in full-stack development. He is strengthening frontend skills with HTML, CSS, JavaScript and React, while learning backend development with Python and Node.js and working with SQL.'
+    }
+
+    if (
+      clean.includes('data analytics') ||
+      clean.includes('data analysis') ||
+      clean.includes('analytics')
+    ) {
+      return 'Ashutosh is interested in data analytics and has learned Python, NumPy, Pandas, Matplotlib, SQL and MS Excel.'
+    }
+
+    if (
+      clean.includes('skill') ||
+      clean.includes('technology') ||
+      clean.includes('technologies') ||
+      clean.includes('tech stack')
+    ) {
+      return 'Ashutosh has learned HTML, CSS, JavaScript, React, Python, NumPy, Pandas, Matplotlib, Scikit-learn, SQL, MySQL, MS Office, MS Word and MS Excel. He is also learning backend and full-stack development, including Node.js.'
+    }
+
+    if (
+      clean.includes('interest') ||
+      clean.includes('interested in') ||
+      clean.includes('what does ashutosh like')
+    ) {
+      return 'Ashutosh is interested in frontend development, backend development, full-stack development and data analytics.'
+    }
+
+    if (
+      clean.includes('about ashutosh') ||
+      clean === 'who is ashutosh' ||
+      clean === 'tell me about ashutosh'
+    ) {
+      return 'Ashutosh Pradhan is a B.Tech Computer Science Engineering student from Ranpur Block, Nayagarh District, Odisha. He is currently in 4th year, 7th semester with a CGPA of 7.84 and is interested in frontend, backend, full-stack development and data analytics.'
     }
 
     return null
   }
 
-  async function askAI(event) {
+  const askQuestion = (suggestedQuestion = null) => {
+    const userQuestion = (suggestedQuestion || question).trim()
 
-    event.preventDefault()
-
-    const cleanQuestion = question.trim()
-
-    if (!cleanQuestion || loading) {
+    if (!userQuestion || loading) {
+      if (!userQuestion) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            type: 'assistant',
+            text: 'Please type a message or choose one of the suggested questions below.',
+          },
+        ])
+      }
       return
     }
 
-    setMessages((previous) => [
-      ...previous,
+    const q = userQuestion.toLowerCase()
+
+    setMessages((prev) => [
+      ...prev,
       {
-        role: 'user',
-        text: cleanQuestion,
+        type: 'user',
+        text: userQuestion,
       },
     ])
 
     setQuestion('')
-
     setLoading(true)
 
-    try {
+    setTimeout(() => {
+      const response = getResponse(q)
+      let finalResponse = response
 
-      const personalAnswer =
-        getPersonalAnswer(cleanQuestion)
+      if (!response) {
+        const nextUnknownCount = unknownCount + 1
+        setUnknownCount(nextUnknownCount)
 
-      if (personalAnswer) {
-
-        await new Promise(
-          (resolve) => setTimeout(resolve, 400)
-        )
-
-        setMessages((previous) => [
-          ...previous,
-          {
-            role: 'assistant',
-            text: personalAnswer,
-          },
-        ])
-
-        return
-      }
-
-      const response = await fetch(
-        '/api/chat',
-        {
-          method: 'POST',
-
-          headers: {
-            'Content-Type': 'application/json',
-          },
-
-          body: JSON.stringify({
-            question: cleanQuestion,
-
-            profile: PROFILE,
-
-            links: LINKS,
-
-            system: `
-You are Ashutosh Pradhan's personal portfolio AI assistant.
-
-You can answer general questions helpfully.
-
-For questions about Ashutosh, ONLY use the supplied profile.
-
-Never invent:
-- phone numbers
-- addresses
-- jobs
-- companies
-- project details
-- education details
-- experience
-- personal information
-
-Ashutosh completed a 3-month college AI internship at Nirman in August 2026.
-
-During the internship he worked with a 4-member team on a Fake News Detection System using:
-
-Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub.
-
-Project GitHub:
-https://github.com/Ashu8297/Fake-News-Detector
-
-Project deployment:
-https://fake-news-detector-1-dyz0.onrender.com
-
-If information about Ashutosh is not supplied,
-say that the portfolio does not provide that information.
-
-Be friendly, concise and professional.
-            `,
-          }),
+        if (nextUnknownCount === 1) {
+          finalResponse = "Sorry, I can't help with that yet because it is outside the information I have about Ashutosh. You can ask me about his education, age, CGPA, skills, projects, internship, interests or contact email."
+        } else {
+          finalResponse = "Sorry, I can't help with that. I have only limited data about Ashutosh in this portfolio, so I don't want to guess or give you incorrect information. For job-related or detailed questions, please talk directly with Ashutosh."
         }
-      )
-
-      if (!response.ok) {
-        throw new Error(
-          `Server returned ${response.status}`
-        )
+      } else {
+        // A valid supported question resets the unknown-question reminder.
+        setUnknownCount(0)
       }
 
-      const data = await response.json()
-
-      const answer =
-        data.answer ||
-        data.message ||
-        data.response
-
-      if (!answer) {
-        throw new Error(
-          'No answer received from AI server'
-        )
-      }
-
-      setMessages((previous) => [
-        ...previous,
+      setMessages((prev) => [
+        ...prev,
         {
-          role: 'assistant',
-          text: answer,
+          type: 'assistant',
+          text: finalResponse,
         },
       ])
-
-    } catch (error) {
-
-      console.error(
-        'Ask AI error:',
-        error
-      )
-
-      setMessages((previous) => [
-        ...previous,
-        {
-          role: 'assistant',
-          text:
-            "I can answer questions about Ashutosh's profile, internship, projects, skills and contact information. General AI questions need the /api/chat LLM backend to be connected.",
-        },
-      ])
-
-    } finally {
 
       setLoading(false)
-
-    }
-  }
-
-  function quickAsk(text) {
-    setQuestion(text)
+    }, 450)
   }
 
   return (
     <section id="ask-ai">
-
       <div className="wrap">
-
         <motion.div {...reveal()}>
-
           <SectionHead
-            filename="assistant.ai"
-            title="Ask My AI Assistant"
-            subtitle="Ask about Ashutosh, his internship, projects, skills, learning journey, portfolio, or contact information."
+            filename="assistant.jsx"
+            title="Ask AI"
+            subtitle="Chat normally or ask a specific question about Ashutosh."
           />
-
         </motion.div>
 
         <motion.div
-          className="ai-card"
+          className="focus-card"
           {...reveal(0.1)}
+          style={{
+            maxWidth: 850,
+            margin: '0 auto',
+          }}
         >
-
-          <div className="ai-header">
-
-            <div className="ai-title">
-
-              <div className="ai-icon">
-                <Bot size={20} />
-              </div>
-
-              <div>
-                <strong>
-                  Ashutosh AI
-                </strong>
-
-                <span>
-                  Personal portfolio assistant
-                </span>
-              </div>
-
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              marginBottom: 18,
+            }}
+          >
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 12,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(255,193,7,0.10)',
+                color: 'var(--yellow)',
+                border: '1px solid rgba(255,193,7,0.25)',
+              }}
+            >
+              <Bot size={21} />
             </div>
 
-            <div className="ai-status">
-              <span></span>
-              Online
-            </div>
+            <div>
+              <h3 style={{ margin: 0 }}>Ashutosh AI Assistant</h3>
 
+              <p
+                style={{
+                  margin: '4px 0 0',
+                  fontSize: 13,
+                  color: 'var(--ink-soft)',
+                }}
+              >
+                Portfolio assistant · Normal chat supported
+              </p>
+            </div>
           </div>
 
-          <div className="ai-messages">
+          {/* SUGGESTED QUESTIONS */}
+          <div style={{ marginBottom: 18 }}>
+            <div
+              style={{
+                fontSize: 12,
+                fontWeight: 700,
+                color: 'var(--ink-soft)',
+                marginBottom: 9,
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Suggested questions
+            </div>
 
-            {messages.map(
-              (message, index) => (
-
-                <div
-                  key={index}
-                  className={`ai-message ${
-                    message.role === 'user'
-                      ? 'user-message'
-                      : 'assistant-message'
-                  }`}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 8,
+              }}
+            >
+              {suggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => askQuestion(suggestion)}
+                  disabled={loading}
+                  style={{
+                    padding: '8px 11px',
+                    borderRadius: 999,
+                    border: '1px solid var(--border)',
+                    background: 'rgba(255,255,255,0.025)',
+                    color: 'var(--ink-soft)',
+                    cursor: loading ? 'not-allowed' : 'pointer',
+                    fontFamily: 'inherit',
+                    fontSize: 12.5,
+                    lineHeight: 1.35,
+                    transition: 'all 0.2s ease',
+                    opacity: loading ? 0.6 : 1,
+                  }}
                 >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          </div>
 
-                  <div className="message-icon">
+          {/* CHAT HISTORY */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              marginBottom: 18,
+              maxHeight: 460,
+              overflowY: 'auto',
+              paddingRight: 6,
+              scrollbarWidth: 'thin',
+            }}
+          >
+            {messages.map((message, index) => (
+              <motion.div
+                key={`${message.type}-${index}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                  display: 'flex',
+                  justifyContent:
+                    message.type === 'user' ? 'flex-end' : 'flex-start',
+                }}
+              >
+                <div
+                  style={{
+                    maxWidth: '84%',
+                    padding: '14px 16px',
+                    borderRadius:
+                      message.type === 'user'
+                        ? '14px 14px 4px 14px'
+                        : '14px 14px 14px 4px',
+                    border: '1px solid var(--border)',
+                    background:
+                      message.type === 'user'
+                        ? 'rgba(255,193,7,0.10)'
+                        : 'rgba(255,255,255,0.025)',
+                    lineHeight: 1.75,
+                    fontSize: 15.5,
+                    fontWeight: 400,
+                    letterSpacing: '0.005em',
+                    color: 'var(--ink)',
+                    boxShadow: '0 4px 18px rgba(0,0,0,0.06)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 7,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: 'var(--ink-soft)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.09em',
+                      }}
+                    >
+                      {message.type === 'assistant' ? 'Ashutosh AI' : 'You'}
+                    </div>
 
-                    {message.role === 'user' ? (
-                      <User size={15} />
-                    ) : (
-                      <Sparkles size={15} />
-                    )}
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: 8,
+                        alignItems: 'flex-start',
+                      }}
+                    >
+                      {message.type === 'assistant' ? (
+                        <Sparkles
+                          size={16}
+                          style={{
+                            color: 'var(--yellow)',
+                            marginTop: 4,
+                            flexShrink: 0,
+                          }}
+                        />
+                      ) : (
+                        <User
+                          size={16}
+                          style={{
+                            color: 'var(--yellow)',
+                            marginTop: 4,
+                            flexShrink: 0,
+                          }}
+                        />
+                      )}
 
+                      <span style={{ whiteSpace: 'pre-wrap' }}>
+                        {message.text}
+                      </span>
+                    </div>
                   </div>
-
-                  <div className="message-text">
-                    {message.text}
-                  </div>
-
                 </div>
-              )
-            )}
+              </motion.div>
+            ))}
 
             {loading && (
-
-              <div className="ai-message assistant-message">
-
-                <div className="message-icon">
-                  <Sparkles size={15} />
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: '14px 14px 14px 4px',
+                    border: '1px solid var(--border)',
+                    background: 'rgba(255,255,255,0.025)',
+                    color: 'var(--ink-soft)',
+                    fontSize: 14,
+                  }}
+                >
+                  Thinking...
                 </div>
-
-                <div className="typing">
-
-                  <span></span>
-                  <span></span>
-                  <span></span>
-
-                </div>
-
-              </div>
-
+              </motion.div>
             )}
-
           </div>
 
-          <form
-            className="ai-input-area"
-            onSubmit={askAI}
+          <div
+            style={{
+              display: 'flex',
+              gap: 10,
+              flexWrap: 'wrap',
+            }}
           >
-
             <input
-              type="text"
               value={question}
-              onChange={(event) =>
-                setQuestion(event.target.value)
-              }
-              placeholder="Ask me about Ashutosh..."
-              disabled={loading}
-              aria-label="Ask AI a question"
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') askQuestion()
+              }}
+              placeholder="Type a message or ask about Ashutosh..."
+              style={{
+                flex: 1,
+                minWidth: 220,
+                padding: '13px 15px',
+                borderRadius: 10,
+                border: '1px solid var(--border)',
+                background: 'rgba(255,255,255,0.03)',
+                color: 'var(--ink)',
+                outline: 'none',
+                fontFamily: 'inherit',
+                fontSize: 14.5,
+                lineHeight: 1.5,
+              }}
             />
 
             <button
-              type="submit"
-              className="ai-send"
-              disabled={
-                loading ||
-                !question.trim()
-              }
-              aria-label="Send question"
+              onClick={() => askQuestion()}
+              className="btn btn-yellow"
+              disabled={loading}
             >
-              <Send size={17} />
+              <Send size={16} />
+              {loading ? 'Thinking...' : 'Ask'}
             </button>
-
-          </form>
-
-          <div className="ai-suggestions">
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  'Who is Ashutosh Pradhan?'
-                )
-              }
-            >
-              Who is Ashutosh?
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  "What are Ashutosh's skills?"
-                )
-              }
-            >
-              His skills
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  'Tell me about Ashutosh internship'
-                )
-              }
-            >
-              Internship
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  'Tell me about the Fake News Detection project'
-                )
-              }
-            >
-              Fake News Project
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  'How many team members worked on the project?'
-                )
-              }
-            >
-              Team
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                quickAsk(
-                  'How can I contact Ashutosh?'
-                )
-              }
-            >
-              Contact
-            </button>
-
           </div>
-
         </motion.div>
-
       </div>
     </section>
   )
 }
 
 /* =========================================================
-   FOOTER / CONTACT
+   CONTACT
 ========================================================= */
 
-function Footer() {
-
+function Contact() {
   return (
-    <footer id="contact">
+    <section id="contact">
 
-      <div
-        className="wrap"
-        style={{
-          borderTop:
-            '1px solid var(--border)',
+      <div className="wrap">
 
-          paddingTop: 32,
+        <motion.div {...reveal()}>
 
-          display: 'flex',
+          <SectionHead
+            filename="contact.jsx"
+            title="Let's Connect"
+            subtitle="Have a project, opportunity or collaboration in mind?"
+          />
 
-          flexWrap: 'wrap',
+        </motion.div>
 
-          gap: 16,
-
-          justifyContent:
-            'space-between',
-
-          alignItems: 'center',
-        }}
-      >
-
-        <div>
-
-          <div
-            style={{
-              fontFamily:
-                'Sora, sans-serif',
-
-              fontWeight: 700,
-
-              fontSize: 16,
-            }}
-          >
-            Ashutosh Pradhan
-          </div>
+        <motion.div
+          className="focus-card"
+          {...reveal(0.1)}
+          style={{
+            maxWidth: 800,
+            margin: '0 auto',
+            textAlign: 'center',
+          }}
+        >
 
           <div
             style={{
-              fontSize: 13,
-
-              color:
-                'var(--ink-soft)',
-
-              marginTop: 4,
-            }}
-          >
-            Frontend Developer · Growing
-            toward Full-Stack Development
-          </div>
-
-          <div
-            style={{
-              marginTop: 12,
-
+              width: 54,
+              height: 54,
+              margin: '0 auto 18px',
+              borderRadius: 14,
               display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background:
+                'rgba(255,193,7,0.10)',
+              color:
+                'var(--yellow)',
+              border:
+                '1px solid rgba(255,193,7,0.25)',
+            }}
+          >
+            <User size={24} />
+          </div>
 
-              flexDirection: 'column',
+          <h3>
+            Let's build something together.
+          </h3>
 
-              gap: 6,
+          <p>
+            I'm open to frontend development
+            opportunities, projects,
+            collaborations and learning
+            experiences.
+          </p>
 
-              fontSize: 13,
+          <div
+            style={{
+              display: 'flex',
+              justifyContent:
+                'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              marginTop: 22,
             }}
           >
 
             <a
               href={`mailto:${LINKS.email}`}
-              style={{
-                color:
-                  'var(--ink-soft)',
-              }}
+              className="btn btn-yellow"
             >
-              {LINKS.email}
+              <Mail size={16} />
+              Email Me
+            </a>
+
+            <a
+              href={LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              <Linkedin size={16} />
+              LinkedIn
+            </a>
+
+            <a
+              href={LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              <Github size={16} />
+              GitHub
             </a>
 
           </div>
 
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 10,
-          }}
-        >
-
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-icon"
-            aria-label="GitHub"
-          >
-            <Github size={16} />
-          </a>
-
-          <a
-            href={LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-icon"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={16} />
-          </a>
-
-          <a
-            href={`mailto:${LINKS.email}`}
-            className="btn-icon"
-            aria-label="Email"
-          >
-            <Mail size={16} />
-          </a>
-
-        </div>
+        </motion.div>
 
       </div>
 
-      <div
-        className="wrap"
-        style={{
-          marginTop: 20,
-          fontSize: 12.5,
-          color: 'var(--ink-faint)',
-        }}
-      >
-        © 2026 Ashutosh Pradhan.
-        All rights reserved.
-      </div>
+    </section>
+  )
+}
 
-    </footer>
+/* =========================================================
+   FOOTER
+========================================================= */
+
+function Footer() {
+  return (
+    <>
+      <Contact />
+
+      <footer>
+
+        <div className="wrap">
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent:
+                'space-between',
+              alignItems: 'center',
+              gap: 20,
+              flexWrap: 'wrap',
+            }}
+          >
+
+            <div>
+
+              <div
+                style={{
+                  fontWeight: 700,
+                  color:
+                    'var(--ink)',
+                }}
+              >
+                Ashutosh Pradhan
+              </div>
+
+              <div
+                style={{
+                  fontSize: 13,
+                  marginTop: 5,
+                }}
+              >
+                Frontend Developer
+              </div>
+
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                gap: 9,
+              }}
+            >
+
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-icon"
+                aria-label="GitHub"
+              >
+                <Github size={16} />
+              </a>
+
+              <a
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-icon"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={16} />
+              </a>
+
+              <a
+                href={`mailto:${LINKS.email}`}
+                className="btn-icon"
+                aria-label="Email"
+              >
+                <Mail size={16} />
+              </a>
+
+            </div>
+
+          </div>
+
+          <div
+            style={{
+              marginTop: 24,
+              paddingTop: 18,
+              borderTop:
+                '1px solid var(--border)',
+              fontSize: 12,
+              textAlign: 'center',
+            }}
+          >
+            © {new Date().getFullYear()}
+            {' '}
+            Ashutosh Pradhan.
+            {' '}
+            Built with React.
+          </div>
+
+        </div>
+
+      </footer>
+    </>
   )
 }
