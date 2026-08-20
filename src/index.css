@@ -113,6 +113,7 @@ video {
   inset: 0;
   z-index: -10;
   pointer-events: none;
+
   background:
     radial-gradient(
       circle at 15% 15%,
@@ -258,6 +259,7 @@ nav.scrolled {
 
 .logo-mark:hover {
   transform: translateY(-2px);
+
   background: rgba(255, 193, 7, 0.16);
 
   box-shadow:
@@ -278,8 +280,7 @@ nav.scrolled {
   font-size: 12px;
   font-weight: 600;
 
-  transition:
-    color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .nav-links a::after {
@@ -361,7 +362,6 @@ nav.scrolled {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--ink);
-
 }
 
 .btn-outline:hover {
@@ -614,6 +614,8 @@ nav.scrolled {
   justify-content: center;
 }
 
+/* Rotating circuit ring */
+
 .circuit-ring {
   position: absolute;
 
@@ -662,12 +664,16 @@ nav.scrolled {
   }
 }
 
+
+/* Main video container */
+
 .avatar-card {
   position: relative;
 
   z-index: 2;
 
   width: min(390px, 75vw);
+
   aspect-ratio: 1 / 1;
 
   overflow: hidden;
@@ -683,7 +689,12 @@ nav.scrolled {
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.5),
     0 0 50px rgba(255, 193, 7, 0.07);
+
+  isolation: isolate;
 }
+
+
+/* Actual video */
 
 .avatar-video {
   width: 100%;
@@ -693,27 +704,44 @@ nav.scrolled {
 
   object-fit: cover;
 
+  object-position: center;
+
   background: var(--navy);
+
+  border: 0;
+
+  outline: none;
 }
+
+
+/* Video dark overlay */
 
 .avatar-overlay {
   position: absolute;
+
   inset: 0;
+
+  z-index: 2;
 
   background:
     linear-gradient(
       180deg,
-      rgba(3, 11, 22, 0.02),
-      rgba(3, 11, 22, 0.3)
+      rgba(3, 11, 22, 0.02) 0%,
+      rgba(3, 11, 22, 0.08) 45%,
+      rgba(3, 11, 22, 0.45) 100%
     );
 
   pointer-events: none;
 }
 
+
+/* Golden inner glow */
+
 .avatar-card::before {
   content: '';
 
   position: absolute;
+
   inset: 0;
 
   z-index: 3;
@@ -721,10 +749,32 @@ nav.scrolled {
   border-radius: inherit;
 
   box-shadow:
-    inset 0 0 50px rgba(255, 193, 7, 0.08);
+    inset 0 0 60px rgba(255, 193, 7, 0.10);
 
   pointer-events: none;
 }
+
+
+/* Golden animated border */
+
+.avatar-card::after {
+  content: '';
+
+  position: absolute;
+
+  inset: -1px;
+
+  z-index: 4;
+
+  border-radius: inherit;
+
+  border: 1px solid rgba(255, 193, 7, 0.12);
+
+  pointer-events: none;
+}
+
+
+/* Video label */
 
 .avatar-caption {
   position: absolute;
@@ -748,9 +798,12 @@ nav.scrolled {
   color: var(--yellow);
 
   font-family: 'JetBrains Mono', monospace;
+
   font-size: 10px;
 
   backdrop-filter: blur(8px);
+
+  -webkit-backdrop-filter: blur(8px);
 }
 
 
@@ -779,9 +832,12 @@ nav.scrolled {
   color: var(--ink-soft);
 
   font-family: 'JetBrains Mono', monospace;
+
   font-size: 10px;
 
   backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
 
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.25);
@@ -1557,7 +1613,6 @@ input:focus-visible {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
   }
-
 }
 
 
@@ -1588,7 +1643,9 @@ input:focus-visible {
 
   .hero-grid > div:first-child {
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
   }
 
@@ -1682,6 +1739,10 @@ input:focus-visible {
     );
 
     border-radius: 22px;
+  }
+
+  .avatar-video {
+    object-fit: cover;
   }
 
   .circuit-ring {
@@ -1809,6 +1870,12 @@ input:focus-visible {
 
   .avatar-card {
     width: 260px;
+
+    border-radius: 19px;
+  }
+
+  .avatar-video {
+    object-fit: cover;
   }
 
   .circuit-ring {
@@ -1826,5 +1893,30 @@ input:focus-visible {
 
   .ai-message {
     max-width: 98%;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .circuit-ring,
+  .dot,
+  .typing span {
+    animation: none;
+  }
+
+  .btn,
+  .btn-icon,
+  .focus-card,
+  .skill-chip {
+    transition: none;
   }
 }

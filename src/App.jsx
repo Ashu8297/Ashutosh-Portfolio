@@ -16,6 +16,9 @@ import {
   Bot,
   Sparkles,
   User,
+  ExternalLink,
+  Users,
+  BriefcaseBusiness,
 } from 'lucide-react'
 
 /* =========================================================
@@ -26,6 +29,10 @@ const LINKS = {
   github: 'https://github.com/Ashu8297',
   linkedin: 'https://www.linkedin.com/in/ashutosh-pradhan-75bb613b2/',
   email: 'ashutoshpradhan1089@gmail.com',
+
+  // Fake News Detection Project
+  fakeNewsGithub: 'https://github.com/Ashu8297/Fake-News-Detector',
+  fakeNewsDemo: 'https://fake-news-detector-1-dyz0.onrender.com',
 }
 
 const PROFILE = {
@@ -33,7 +40,7 @@ const PROFILE = {
   role: 'Frontend Developer',
 
   about:
-    'Ashutosh Pradhan is a Computer Science Engineering student and aspiring software developer with a strong interest in frontend development and modern web technologies.',
+    'Ashutosh Pradhan is a Computer Science Engineering student and aspiring software developer with a strong interest in frontend development, machine learning and modern web technologies.',
 
   focus:
     'His current focus is strengthening frontend development skills while continuing toward full-stack web development.',
@@ -41,8 +48,14 @@ const PROFILE = {
   skills: {
     frontend: ['HTML', 'CSS', 'JavaScript', 'React'],
     backend: ['Python', 'Flask', 'FastAPI'],
-    database: ['SQL', 'SQLite'],
-    dataML: ['NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn'],
+    database: ['MySQL', 'SQL', 'SQLite'],
+    dataML: [
+      'NumPy',
+      'Pandas',
+      'Matplotlib',
+      'Scikit-learn',
+      'Machine Learning',
+    ],
     tools: ['Git', 'GitHub', 'VS Code'],
   },
 }
@@ -264,7 +277,7 @@ function Hero() {
             </span>{' '}
             building modern, responsive and user-focused web
             experiences — currently expanding into full-stack
-            development.
+            development and machine learning.
           </p>
 
           <div className="hero-actions">
@@ -354,16 +367,23 @@ function Hero() {
             }}
           >
 
-           {/* VIDEO */}
-<img
-  className="avatar-image"
-  src="/ashutosh.jpeg"
-  alt="Ashutosh Pradhan"
-/>
+            <video
+              className="avatar-image"
+              src="/ashutosh_intro.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="auto"
+              poster="/ashutosh.jpeg"
+              aria-label="Ashutosh Pradhan introduction video"
+            />
 
-<div className="avatar-overlay"></div>
+            <div className="avatar-overlay"></div>
+
             <span className="avatar-caption">
-              // intro.mp4
+              // ashutosh_intro.mp4
             </span>
 
           </motion.div>
@@ -520,6 +540,7 @@ function About() {
     'Web Applications',
     'JavaScript',
     'React',
+    'Machine Learning',
     'Problem Solving',
     'Full-Stack Learning',
   ]
@@ -543,8 +564,8 @@ function About() {
             <p className="about-text">
               I am a Computer Science Engineering student
               and aspiring software developer with a strong
-              interest in frontend development and modern
-              web technologies.
+              interest in frontend development, machine
+              learning and modern web technologies.
             </p>
 
             <p className="about-text">
@@ -597,8 +618,8 @@ function Focus() {
 
     [
       '03',
-      'Full-Stack Development',
-      'Currently building toward full-stack development by learning backend APIs, databases and complete web application architecture.',
+      'Full-Stack & Machine Learning',
+      'Building toward full-stack development while exploring Python, APIs, databases and machine learning applications.',
     ],
   ]
 
@@ -746,34 +767,170 @@ function Skills() {
 }
 
 /* =========================================================
+   PROJECT BRANDING
+========================================================= */
+
+function ProjectBranding() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        flexWrap: 'wrap',
+        marginBottom: 18,
+      }}
+    >
+
+      <div
+        style={{
+          width: 72,
+          height: 72,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: '1px solid var(--border)',
+          background: '#fff',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 5,
+        }}
+      >
+        <img
+          src="/Coder_logo.jpeg"
+          alt="The Coder Team logo"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+          }}
+        />
+      </div>
+
+      <div
+        style={{
+          width: 72,
+          height: 72,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: '1px solid var(--border)',
+          background: '#000',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 5,
+        }}
+      >
+        <img
+          src="/Nirman_logo.jpeg"
+          alt="Nirman logo"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+          }}
+        />
+      </div>
+
+      <div>
+
+        <div
+          style={{
+            fontSize: 12,
+            color: 'var(--yellow)',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
+          }}
+        >
+          Internship Project
+        </div>
+
+        <div
+          style={{
+            fontSize: 13,
+            color: 'var(--ink-soft)',
+            marginTop: 4,
+          }}
+        >
+          The Coder Team · Nirman
+        </div>
+
+      </div>
+
+    </div>
+  )
+}
+
+/* =========================================================
    PROJECTS
 ========================================================= */
 
 function Projects() {
+
   const projects = [
+
     {
       number: '01',
-      title: 'Personal Portfolio',
+
+      title: 'Fake News Detection System',
+
       description:
-        'A modern responsive developer portfolio built with React, animations and interactive UI.',
-      tech: ['React', 'JavaScript', 'CSS'],
+        'A machine learning web application developed during a 3-month college AI internship at Nirman. The project was developed by a 4-member team and is designed to classify news as Fake or Real.',
+
+      tech: [
+        'Python',
+        'Flask',
+        'Machine Learning',
+        'MySQL',
+        'HTML',
+        'CSS',
+        'JavaScript',
+        'GitHub',
+      ],
+
+      internship: true,
+
+      github: LINKS.fakeNewsGithub,
+
+      link: LINKS.fakeNewsDemo,
     },
 
     {
       number: '02',
-      title: 'Web Applications',
+
+      title: 'Personal Portfolio',
+
       description:
-        'Responsive web interfaces focused on usability, clean structure and practical functionality.',
-      tech: ['HTML', 'CSS', 'JavaScript'],
+        'A modern responsive developer portfolio built with React, animations, interactive UI and a personal AI assistant.',
+
+      tech: [
+        'React',
+        'JavaScript',
+        'CSS',
+        'Framer Motion',
+      ],
+
+      link: '#home',
     },
 
     {
       number: '03',
-      title: 'Learning Projects',
+
+      title: 'Web Applications',
+
       description:
-        'Projects created while strengthening frontend, backend and full-stack development skills.',
-      tech: ['React', 'Python', 'Flask'],
+        'Responsive web interfaces focused on usability, clean structure, practical functionality and modern frontend development.',
+
+      tech: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+      ],
+
+      link: null,
     },
+
   ]
 
   return (
@@ -786,7 +943,7 @@ function Projects() {
           <SectionHead
             filename="projects.jsx"
             title="Projects"
-            subtitle="Selected work and projects from my development journey."
+            subtitle="Selected work, internship project and projects from my development journey."
           />
 
         </motion.div>
@@ -805,9 +962,63 @@ function Projects() {
                 {project.number}
               </span>
 
+              {project.internship && (
+                <ProjectBranding />
+              )}
+
               <h3>
                 {project.title}
               </h3>
+
+              {project.internship && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 7,
+                    marginTop: 10,
+                    marginBottom: 12,
+                    flexWrap: 'wrap',
+                  }}
+                >
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      fontSize: 12,
+                      color: 'var(--yellow)',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <BriefcaseBusiness size={14} />
+                    College AI Internship
+                  </div>
+
+                  <span
+                    style={{
+                      color: 'var(--ink-faint)',
+                    }}
+                  >
+                    ·
+                  </span>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      fontSize: 12,
+                      color: 'var(--ink-soft)',
+                    }}
+                  >
+                    <Users size={14} />
+                    4-Member Team
+                  </div>
+
+                </div>
+              )}
 
               <p>
                 {project.description}
@@ -827,6 +1038,59 @@ function Projects() {
                 ))}
 
               </div>
+
+              {project.internship && (
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: 10,
+                    flexWrap: 'wrap',
+                    marginTop: 18,
+                  }}
+                >
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-yellow"
+                    style={{
+                      display: 'inline-flex',
+                    }}
+                  >
+                    Live Demo
+                    <ExternalLink size={15} />
+                  </a>
+
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline"
+                    style={{
+                      display: 'inline-flex',
+                    }}
+                  >
+                    GitHub
+                    <Github size={15} />
+                  </a>
+
+                </div>
+              )}
+
+              {project.title === 'Personal Portfolio' && (
+                <a
+                  href="#home"
+                  className="btn btn-outline"
+                  style={{
+                    marginTop: 18,
+                    display: 'inline-flex',
+                  }}
+                >
+                  View Portfolio
+                  <ArrowRight size={15} />
+                </a>
+              )}
 
             </motion.div>
 
@@ -853,8 +1117,8 @@ function Experience() {
 
           <SectionHead
             filename="experience.json"
-            title="Experience & Learning"
-            subtitle="My current development journey."
+            title="Experience"
+            subtitle="Internship experience and practical development journey."
           />
 
         </motion.div>
@@ -868,16 +1132,191 @@ function Experience() {
             01
           </span>
 
+          {/* Internship Logos */}
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14,
+              marginBottom: 20,
+              flexWrap: 'wrap',
+            }}
+          >
+
+            <div
+              style={{
+                width: 95,
+                height: 75,
+                borderRadius: 14,
+                background: '#fff',
+                border: '1px solid var(--border)',
+                padding: 7,
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src="/Coder_logo.jpeg"
+                alt="The Coder Team"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                }}
+              />
+            </div>
+
+            <div
+              style={{
+                width: 95,
+                height: 75,
+                borderRadius: 14,
+                background: '#000',
+                border: '1px solid var(--border)',
+                padding: 7,
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src="/Nirman_logo.jpeg"
+                alt="Nirman"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                }}
+              />
+            </div>
+
+          </div>
+
           <h3>
-            Computer Science Engineering Student
+            AI Internship — Nirman
           </h3>
 
-          <p>
-            Building a strong foundation in programming,
-            frontend development, web technologies and
-            software development while progressing toward
-            full-stack development.
+          <p
+            style={{
+              color: 'var(--yellow)',
+              fontWeight: 600,
+              marginBottom: 12,
+            }}
+          >
+            3-Month College Internship · Completed August 2026
           </p>
+
+          <p>
+            Completed a 3-month AI internship as part of my
+            college internship program at Nirman. During the
+            internship, I worked with a 4-member team on
+            developing a machine learning based web application
+            for fake news detection.
+          </p>
+
+          <p>
+            Our project, Fake News Detection System, was built
+            using Python, Flask, Machine Learning, MySQL,
+            HTML, CSS and JavaScript. GitHub was used for
+            project version control and collaboration.
+          </p>
+
+          <p>
+            My contribution involved working on the prediction
+            interface, database integration, testing,
+            documentation, GitHub management and coordination
+            with the team during the project development
+            process.
+          </p>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 7,
+              marginBottom: 14,
+              color: 'var(--ink-soft)',
+              fontSize: 13,
+            }}
+          >
+            <Users size={15} />
+            <span>
+              Project developed by a 4-member team
+            </span>
+          </div>
+
+          <div className="about-tags">
+
+            <span className="about-tag">
+              Python
+            </span>
+
+            <span className="about-tag">
+              Flask
+            </span>
+
+            <span className="about-tag">
+              Machine Learning
+            </span>
+
+            <span className="about-tag">
+              MySQL
+            </span>
+
+            <span className="about-tag">
+              HTML
+            </span>
+
+            <span className="about-tag">
+              CSS
+            </span>
+
+            <span className="about-tag">
+              JavaScript
+            </span>
+
+            <span className="about-tag">
+              GitHub
+            </span>
+
+          </div>
+
+          {/* Project Links */}
+
+          <div
+            style={{
+              display: 'flex',
+              gap: 10,
+              flexWrap: 'wrap',
+              marginTop: 20,
+            }}
+          >
+
+            <a
+              href={LINKS.fakeNewsDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-yellow"
+              style={{
+                display: 'inline-flex',
+              }}
+            >
+              View Live Project
+              <ExternalLink size={15} />
+            </a>
+
+            <a
+              href={LINKS.fakeNewsGithub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              style={{
+                display: 'inline-flex',
+              }}
+            >
+              View GitHub
+              <Github size={15} />
+            </a>
+
+          </div>
 
         </motion.div>
 
@@ -900,13 +1339,9 @@ function AskAI() {
     {
       role: 'assistant',
       text:
-        "Hi! I'm Ashutosh's AI assistant. Ask me about Ashutosh, his skills, learning journey, portfolio, or contact information.",
+        "Hi! I'm Ashutosh's AI assistant. Ask me about Ashutosh, his skills, internship, projects, learning journey, portfolio, or contact information.",
     },
   ])
-
-  /* -------------------------------------------------------
-     PERSONAL ANSWERS
-  ------------------------------------------------------- */
 
   function getPersonalAnswer(input) {
 
@@ -921,7 +1356,33 @@ function AskAI() {
       text.includes('tell me about ashutosh') ||
       text.includes('tell me about him')
     ) {
+
       return `${PROFILE.name} is a ${PROFILE.role}. ${PROFILE.about} ${PROFILE.focus}`
+
+    }
+
+    if (
+      text.includes('internship') ||
+      text.includes('intern') ||
+      text.includes('nirman')
+    ) {
+
+      return `Ashutosh completed a 3-month college AI internship at Nirman in August 2026. During the internship, he worked with a 4-member team on a Fake News Detection System using Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub.`
+
+    }
+
+    if (
+      text.includes('fake news') ||
+      text.includes('fake news detection') ||
+      text.includes('machine learning project')
+    ) {
+
+      return `Ashutosh worked with a 4-member team on a Fake News Detection System during his AI internship at Nirman. The project uses Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub to build a web application for classifying news as Fake or Real.
+
+Live Demo: ${LINKS.fakeNewsDemo}
+
+GitHub Repository: ${LINKS.fakeNewsGithub}`
+
     }
 
     if (
@@ -931,6 +1392,7 @@ function AskAI() {
       text.includes('tech stack') ||
       text.includes('what can he do')
     ) {
+
       return `Ashutosh's current skills include:
 
 Frontend: ${PROFILE.skills.frontend.join(', ')}.
@@ -942,6 +1404,7 @@ Database: ${PROFILE.skills.database.join(', ')}.
 Data / ML: ${PROFILE.skills.dataML.join(', ')}.
 
 Tools: ${PROFILE.skills.tools.join(', ')}.`
+
     }
 
     if (
@@ -950,7 +1413,9 @@ Tools: ${PROFILE.skills.tools.join(', ')}.`
       text.includes('currently doing') ||
       text.includes('focus')
     ) {
+
       return PROFILE.focus
+
     }
 
     if (
@@ -961,15 +1426,21 @@ Tools: ${PROFILE.skills.tools.join(', ')}.`
       text.includes('phone') ||
       text.includes('number')
     ) {
+
       return `You can contact Ashutosh by email at ${LINKS.email}. You can also connect with him through LinkedIn or GitHub.`
+
     }
 
     if (text.includes('github')) {
+
       return `Ashutosh's GitHub profile is: ${LINKS.github}`
+
     }
 
     if (text.includes('linkedin')) {
+
       return `Ashutosh's LinkedIn profile is: ${LINKS.linkedin}`
+
     }
 
     if (
@@ -977,23 +1448,35 @@ Tools: ${PROFILE.skills.tools.join(', ')}.`
       text.includes('portfolio') ||
       text.includes('this site')
     ) {
-      return `This is Ashutosh Pradhan's personal developer portfolio. It showcases his frontend development skills, technologies, learning journey and contact information.`
+
+      return `This is Ashutosh Pradhan's personal developer portfolio. It showcases his frontend development skills, internship experience, projects, technologies, learning journey and contact information.`
+
     }
 
     if (text.includes('react')) {
+
       return `React is one of Ashutosh's frontend technologies. He is using React to improve his component-based frontend development skills.`
+
     }
 
     if (text.includes('javascript')) {
+
       return `JavaScript is one of Ashutosh's core frontend technologies. He is working on strengthening JavaScript fundamentals and modern React development.`
+
+    }
+
+    if (
+      text.includes('team') ||
+      text.includes('team members') ||
+      text.includes('how many people')
+    ) {
+
+      return `The Fake News Detection System was developed by Ashutosh and a team of 4 members during the college AI internship.`
+
     }
 
     return null
   }
-
-  /* -------------------------------------------------------
-     ASK AI
-  ------------------------------------------------------- */
 
   async function askAI(event) {
 
@@ -1019,8 +1502,6 @@ Tools: ${PROFILE.skills.tools.join(', ')}.`
 
     try {
 
-      /* PERSONAL PORTFOLIO ANSWER */
-
       const personalAnswer =
         getPersonalAnswer(cleanQuestion)
 
@@ -1040,8 +1521,6 @@ Tools: ${PROFILE.skills.tools.join(', ')}.`
 
         return
       }
-
-      /* GENERAL AI QUESTION */
 
       const response = await fetch(
         '/api/chat',
@@ -1075,6 +1554,18 @@ Never invent:
 - education details
 - experience
 - personal information
+
+Ashutosh completed a 3-month college AI internship at Nirman in August 2026.
+
+During the internship he worked with a 4-member team on a Fake News Detection System using:
+
+Python, Flask, Machine Learning, MySQL, HTML, CSS, JavaScript and GitHub.
+
+Project GitHub:
+https://github.com/Ashu8297/Fake-News-Detector
+
+Project deployment:
+https://fake-news-detector-1-dyz0.onrender.com
 
 If information about Ashutosh is not supplied,
 say that the portfolio does not provide that information.
@@ -1124,7 +1615,7 @@ Be friendly, concise and professional.
         {
           role: 'assistant',
           text:
-            "I can answer questions about Ashutosh's profile, skills and contact information. General AI questions need the /api/chat LLM backend to be connected.",
+            "I can answer questions about Ashutosh's profile, internship, projects, skills and contact information. General AI questions need the /api/chat LLM backend to be connected.",
         },
       ])
 
@@ -1134,10 +1625,6 @@ Be friendly, concise and professional.
 
     }
   }
-
-  /* -------------------------------------------------------
-     QUICK QUESTIONS
-  ------------------------------------------------------- */
 
   function quickAsk(text) {
     setQuestion(text)
@@ -1153,7 +1640,7 @@ Be friendly, concise and professional.
           <SectionHead
             filename="assistant.ai"
             title="Ask My AI Assistant"
-            subtitle="Ask about Ashutosh, his skills, learning journey, portfolio, or contact information."
+            subtitle="Ask about Ashutosh, his internship, projects, skills, learning journey, portfolio, or contact information."
           />
 
         </motion.div>
@@ -1162,8 +1649,6 @@ Be friendly, concise and professional.
           className="ai-card"
           {...reveal(0.1)}
         >
-
-          {/* HEADER */}
 
           <div className="ai-header">
 
@@ -1191,8 +1676,6 @@ Be friendly, concise and professional.
             </div>
 
           </div>
-
-          {/* MESSAGES */}
 
           <div className="ai-messages">
 
@@ -1226,8 +1709,6 @@ Be friendly, concise and professional.
               )
             )}
 
-            {/* TYPING */}
-
             {loading && (
 
               <div className="ai-message assistant-message">
@@ -1249,8 +1730,6 @@ Be friendly, concise and professional.
             )}
 
           </div>
-
-          {/* INPUT */}
 
           <form
             className="ai-input-area"
@@ -1282,8 +1761,6 @@ Be friendly, concise and professional.
 
           </form>
 
-          {/* SUGGESTIONS */}
-
           <div className="ai-suggestions">
 
             <button
@@ -1306,6 +1783,39 @@ Be friendly, concise and professional.
               }
             >
               His skills
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                quickAsk(
+                  'Tell me about Ashutosh internship'
+                )
+              }
+            >
+              Internship
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                quickAsk(
+                  'Tell me about the Fake News Detection project'
+                )
+              }
+            >
+              Fake News Project
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                quickAsk(
+                  'How many team members worked on the project?'
+                )
+              }
+            >
+              Team
             </button>
 
             <button
