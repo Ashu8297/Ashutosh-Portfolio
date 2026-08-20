@@ -12,6 +12,7 @@ npm run dev
 ```
 
 Opens at **http://localhost:5174**.
+Opens at **https://ashutosh-portfolio-2ii6.onrender.com**.
 
 ## What's in this phase
 
