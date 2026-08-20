@@ -357,7 +357,7 @@ function Hero() {
            {/* VIDEO */}
 <img
   className="avatar-image"
-  src="/ashutosh.png"
+  src="/ashutosh.jpeg"
   alt="Ashutosh Pradhan"
 />
 
